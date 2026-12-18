@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Open the address printed by the server (default `http://localhost:4173`). The development CRM preview uses:
+Open the address printed by the server (default `http://localhost:24678`). The development CRM preview uses:
 
 - **Username:** `admin`
 - **Password:** `YeniHayat!2026`

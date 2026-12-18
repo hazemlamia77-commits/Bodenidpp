@@ -3,6 +3,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createServer as createHttpServer } from 'node:http';
 import express from 'express';
 import { createServer as createViteServer } from 'vite';
 
@@ -10,7 +11,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const root = path.resolve(__dirname, '..');
 const isProduction = process.env.NODE_ENV === 'production';
-const port = Number(process.env.PORT || 4173);
+const port = Number(process.env.PORT || 24678);
 
 const crmUsername = process.env.CRM_USERNAME || (isProduction ? '' : 'admin');
 const crmPassword = process.env.CRM_PASSWORD || (isProduction ? '' : 'YeniHayat!2026');
@@ -22,6 +23,7 @@ if (isProduction && (!crmUsername || !crmPassword || sessionSecret.length < 32))
 }
 
 const app = express();
+const httpServer = createHttpServer(app);
 app.disable('x-powered-by');
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -277,13 +279,17 @@ if (isProduction) {
 } else {
   const vite = await createViteServer({
     configFile: path.join(root, 'vite.config.js'),
-    server: { middlewareMode: true, host: '0.0.0.0' },
+    server: {
+      middlewareMode: { server: httpServer },
+      host: '0.0.0.0',
+      ws: { server: httpServer },
+    },
     appType: 'spa',
   });
   app.use(vite.middlewares);
 }
 
-app.listen(port, '0.0.0.0', () => {
+httpServer.listen(port, '0.0.0.0', () => {
   console.log(`Yeni Hayat Contracting is ready on http://0.0.0.0:${port}`);
   if (!isProduction) console.log('CRM preview login: admin / YeniHayat!2026');
 });
