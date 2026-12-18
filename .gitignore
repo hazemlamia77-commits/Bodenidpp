@@ -1,0 +1,14 @@
+node_modules/
+.arena/
+dist/
+.env
+.env.*
+!.env.example
+!.env.pages
+*.log
+.DS_Store
+image-search/
+data/*.tmp
+data/bodendip.json
+data/*.tmp.*
+.DS_Store
