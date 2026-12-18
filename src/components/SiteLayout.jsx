@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUp, Instagram, LockKeyhole, MapPin, Menu, X } from 'lucide-react';
 import Logo from './Logo.jsx';
+import StaticPreviewNotice from './StaticPreviewNotice.jsx';
 
 const navigation = [
   { to: '/', label: 'الرئيسية', end: true },
@@ -142,6 +143,7 @@ export default function SiteLayout() {
   return (
     <div className="site-shell">
       <a href="#main-content" className="skip-link">انتقل إلى المحتوى</a>
+      <StaticPreviewNotice />
       <Header />
       <main id="main-content"><Outlet /></main>
       <Footer />

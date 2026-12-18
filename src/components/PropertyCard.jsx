@@ -3,6 +3,7 @@ import { ArrowLeft, Bath, BedDouble, Heart, MapPin, Maximize } from 'lucide-reac
 import { motion } from 'framer-motion';
 import { formatPrice } from '../lib/api.js';
 import { useFavorites } from '../lib/hooks.js';
+import { asset } from '../lib/runtime.js';
 
 export default function PropertyCard({ property, index = 0, layout = 'grid' }) {
   const { favorites, toggleFavorite } = useFavorites();
@@ -18,7 +19,7 @@ export default function PropertyCard({ property, index = 0, layout = 'grid' }) {
     >
       <div className="property-card-media">
         <Link to={`/properties/${property.id}`} aria-label={`عرض تفاصيل ${property.title}`}>
-          <img src={property.image} alt={property.title} loading="lazy" />
+          <img src={asset(property.image)} alt={property.title} loading="lazy" />
         </Link>
         <div className="property-badges">
           <span className="badge badge-gold">{property.purpose === 'rent' ? 'للإيجار' : 'للبيع'}</span>

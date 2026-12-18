@@ -7,6 +7,7 @@ import { usePageTitle } from '../lib/hooks.js';
 import PropertyCard from '../components/PropertyCard.jsx';
 import { Reveal, SectionHeading } from '../components/Reveal.jsx';
 import { instagramUrl } from '../components/SiteLayout.jsx';
+import { asset } from '../lib/runtime.js';
 
 const Scene3D = lazy(() => import('../components/Scene3D.jsx'));
 
@@ -47,7 +48,7 @@ export default function Home() {
   return (
     <>
       <section className="home-hero">
-        <motion.img className="home-hero-bg" src="/images/hero-dubai.jpg" alt="أفق دبي مارينا عند الغسق" fetchPriority="high" initial={reduceMotion ? false : { scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 1.8, ease: 'easeOut' }} />
+        <motion.img className="home-hero-bg" src={asset('/images/hero-dubai.jpg')} alt="أفق دبي مارينا عند الغسق" fetchPriority="high" initial={reduceMotion ? false : { scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 1.8, ease: 'easeOut' }} />
         <div className="home-hero-overlay" />
         <div className="hero-grid-lines" />
         <div className="home-hero-content">
@@ -119,7 +120,7 @@ export default function Home() {
       <section className="section about-preview">
         <div className="container about-preview-grid">
           <Reveal className="about-preview-visual">
-            <img src="/images/property-villa.jpg" alt="فيلا عصرية فاخرة في دبي" loading="lazy" />
+            <img src={asset('/images/property-villa.jpg')} alt="فيلا عصرية فاخرة في دبي" loading="lazy" />
             <div className="about-experience-card"><Sparkles size={23} /><strong>BODENDIP</strong><span>Luxury homes. Prime locations.<br />Trusted guidance.</span></div>
             <span className="image-corner" />
           </Reveal>
@@ -138,7 +139,7 @@ export default function Home() {
         <div className="container">
           <SectionHeading eyebrow="مواقع تصنع الفرق" title={<>لكل إيقاع حياة، <em>عنوان في دبي.</em></>} action={<Link to="/properties" className="text-link">استكشف كل المناطق <ArrowLeft size={17} /></Link>} />
           <div className="neighborhood-grid">
-            {neighborhoods.map((item, index) => <Reveal key={item.name} delay={index * 0.08}><Link className="neighborhood-card" to={`/properties?location=${encodeURIComponent(item.name)}`}><img src={item.image} alt={item.name} loading="lazy" /><div className="neighborhood-overlay" /><div className="neighborhood-content"><span dir="ltr">{item.en}</span><h3>{item.name}</h3><p>{item.note}</p></div><span className="neighborhood-arrow"><ArrowUpLeft /></span></Link></Reveal>)}
+            {neighborhoods.map((item, index) => <Reveal key={item.name} delay={index * 0.08}><Link className="neighborhood-card" to={`/properties?location=${encodeURIComponent(item.name)}`}><img src={asset(item.image)} alt={item.name} loading="lazy" /><div className="neighborhood-overlay" /><div className="neighborhood-content"><span dir="ltr">{item.en}</span><h3>{item.name}</h3><p>{item.note}</p></div><span className="neighborhood-arrow"><ArrowUpLeft /></span></Link></Reveal>)}
           </div>
         </div>
       </section>
@@ -153,7 +154,7 @@ export default function Home() {
       </section>
 
       <section className="home-cta">
-        <img src="/images/hero-dubai.jpg" alt="" loading="lazy" />
+        <img src={asset('/images/hero-dubai.jpg')} alt="" loading="lazy" />
         <div className="home-cta-overlay" />
         <Reveal className="container home-cta-content"><span className="eyebrow is-light"><i />خطوتك القادمة تبدأ بحديث</span><h2>خلّي عقارك الجاي<br />يبدأ <em>بقرار صح.</em></h2><p>احكِ لنا ما تبحث عنه، ودع الباقي يبدأ بوضوح.</p><div><Link to="/contact" className="button button-gold">احجز استشارتك <ArrowLeft size={18} /></Link><a href={instagramUrl} target="_blank" rel="noreferrer" className="button button-ghost-light">راسلنا على انستغرام <ArrowUpLeft size={18} /></a></div></Reveal>
       </section>

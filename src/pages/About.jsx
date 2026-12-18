@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.jsx';
 import { Reveal, SectionHeading } from '../components/Reveal.jsx';
 import { usePageTitle } from '../lib/hooks.js';
 import { instagramUrl } from '../components/SiteLayout.jsx';
+import { asset } from '../lib/runtime.js';
 
 export default function About() {
   usePageTitle('من نحن');
@@ -12,7 +13,7 @@ export default function About() {
       <PageHero eyebrow="من نحن" title={<>العقار قرار شخصي.<br /><em>ونتعامل معه كذلك.</em></>} description="BodenDip Properties—منازل فاخرة، مواقع مميزة، وإرشاد موثوق في دبي." image="/images/property-villa.jpg" />
       <section className="section about-story">
         <div className="container about-story-grid">
-          <Reveal className="about-story-visual"><img src="/images/property-penthouse.jpg" alt="مساحة معيشة فاخرة بإطلالة على دبي" /><div><span dir="ltr">BODENDIP PROPERTIES</span><strong>Dubai, UAE</strong></div></Reveal>
+          <Reveal className="about-story-visual"><img src={asset('/images/property-penthouse.jpg')} alt="مساحة معيشة فاخرة بإطلالة على دبي" /><div><span dir="ltr">BODENDIP PROPERTIES</span><strong>Dubai, UAE</strong></div></Reveal>
           <Reveal className="about-story-copy" delay={0.1}><span className="eyebrow"><i />قصة نهجنا</span><h2>نبيع العقار،<br />لكننا نهتم <em>بالقرار.</em></h2><p className="lead">مو هدفنا نبيع لكل الناس… هدفنا نبيع الشي الصح للشخص الصح.</p><p>من هذه الفكرة تبدأ طريقة عملنا في BodenDip. قد يأتيك عميل يبحث عن عقار بمواصفات أو منطقة أو ميزانية معينة، وقد يكون الأنسب له خيار مختلف لم يفكر فيه. دورنا أن نستمع بصدق، نوضح الصورة، ونساعد على اختيار ما يناسب حياته وهدفه.</p><p>نؤمن أن الثقة تُبنى بالتفاصيل الصغيرة: إجابة واضحة، عدم إخفاء ملاحظة، ومتابعة حقيقية بعد أول حديث.</p><Link to="/contact" className="text-link">لنتعرف على بعض <ArrowLeft size={17} /></Link></Reveal>
         </div>
       </section>

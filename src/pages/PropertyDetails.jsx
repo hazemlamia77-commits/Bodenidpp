@@ -7,6 +7,7 @@ import { Reveal, SectionHeading } from '../components/Reveal.jsx';
 import { api, formatPrice } from '../lib/api.js';
 import { useFavorites, usePageTitle } from '../lib/hooks.js';
 import { instagramUrl } from '../components/SiteLayout.jsx';
+import { asset } from '../lib/runtime.js';
 
 export default function PropertyDetails() {
   const { id } = useParams();
@@ -57,8 +58,8 @@ export default function PropertyDetails() {
       <section className="property-gallery-section">
         <div className="container">
           <div className="property-gallery">
-            <div className="gallery-main"><img src={gallery[activeImage]} alt={`${property.title} — صورة ${activeImage + 1}`} /><span className="gallery-count" dir="ltr">0{activeImage + 1} / 0{gallery.length}</span>{property.featured && <span className="badge badge-gold gallery-badge">اختيار BodenDip</span>}</div>
-            <div className="gallery-thumbs">{gallery.map((image, index) => <button key={`${image}-${index}`} className={activeImage === index ? 'is-active' : ''} onClick={() => setActiveImage(index)} aria-label={`عرض الصورة ${index + 1}`}><img src={image} alt="" /></button>)}</div>
+            <div className="gallery-main"><img src={asset(gallery[activeImage])} alt={`${property.title} — صورة ${activeImage + 1}`} /><span className="gallery-count" dir="ltr">0{activeImage + 1} / 0{gallery.length}</span>{property.featured && <span className="badge badge-gold gallery-badge">اختيار BodenDip</span>}</div>
+            <div className="gallery-thumbs">{gallery.map((image, index) => <button key={`${image}-${index}`} className={activeImage === index ? 'is-active' : ''} onClick={() => setActiveImage(index)} aria-label={`عرض الصورة ${index + 1}`}><img src={asset(image)} alt="" /></button>)}</div>
           </div>
           <div className="property-quick-specs"><div><BedDouble /><span><strong>{property.beds}</strong>غرف نوم</span></div><div><Bath /><span><strong>{property.baths}</strong>حمامات</span></div><div><Maximize /><span><strong>{new Intl.NumberFormat('en-US').format(property.area)}</strong>قدم مربع</span></div><div><Building2 /><span><strong>{property.type}</strong>نوع العقار</span></div><strong className="quick-price">{formatPrice(property)}</strong></div>
         </div>

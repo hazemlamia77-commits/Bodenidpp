@@ -1,4 +1,10 @@
+import { isStaticPreview } from './runtime.js';
+
 async function request(path, options = {}) {
+  if (isStaticPreview) {
+    const { staticRequest } = await import('./staticApi.js');
+    return staticRequest(path, options);
+  }
   const config = { credentials: 'same-origin', ...options };
   config.headers = { ...options.headers };
   if (config.body && typeof config.body !== 'string') {
@@ -41,6 +47,14 @@ export const api = {
     createProperty: (property) => request('/api/crm/properties', { method: 'POST', body: property }),
     updateProperty: (id, property) => request(`/api/crm/properties/${encodeURIComponent(id)}`, { method: 'PATCH', body: property }),
     deleteProperty: (id) => request(`/api/crm/properties/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+    exportLeads: async () => {
+      if (isStaticPreview) {
+        const { staticExportLeads } = await import('./staticApi.js');
+        return staticExportLeads();
+      }
+      window.location.assign('/api/crm/export/leads');
+      return true;
+    },
   },
 };
 

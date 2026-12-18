@@ -10,6 +10,7 @@ import Contact from './pages/Contact.jsx';
 import Privacy from './pages/Privacy.jsx';
 import NotFound from './pages/NotFound.jsx';
 import { CrmApp, CrmLogin, CrmOverview, CrmLeads, CrmProperties } from './crm/CrmApp.jsx';
+import { asset } from './lib/runtime.js';
 
 
 function ScrollToTop() {
@@ -21,7 +22,7 @@ function ScrollToTop() {
 }
 
 function LoadingScreen() {
-  return <div className="page-loader"><img src="/images/logo-mark.png" alt="" /><span /></div>;
+  return <div className="page-loader"><img src={asset('/images/logo-mark.png')} alt="" /><span /></div>;
 }
 
 export default function App() {

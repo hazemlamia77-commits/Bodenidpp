@@ -5,6 +5,8 @@ import { ArrowRight, Building2, Eye, EyeOff, LayoutDashboard, LoaderCircle, Lock
 import Logo from '../components/Logo.jsx';
 import { api } from '../lib/api.js';
 import { usePageTitle } from '../lib/hooks.js';
+import { asset, isStaticPreview } from '../lib/runtime.js';
+import StaticPreviewNotice from '../components/StaticPreviewNotice.jsx';
 
 export function CrmLogin() {
   usePageTitle('دخول فريق CRM');
@@ -33,11 +35,13 @@ export function CrmLogin() {
   const fillDemo = () => setForm({ username: 'admin', password: 'BodenDip@2026' });
 
   return (
-    <main className="crm-login">
+    <>
+      <StaticPreviewNotice />
+      <main className="crm-login">
       <section className="login-brand-panel">
         <div className="login-brand-top"><Logo light compact={false} animated /></div>
         <div className="login-city-art" aria-hidden="true"><div className="login-city-glow" />{[42, 68, 95, 58, 120, 78, 104, 50].map((height, index) => <i key={index} style={{ height, '--delay': `${index * 0.12}s` }} />)}<span className="login-city-base" /></div>
-        <div className="login-brand-copy"><span className="eyebrow is-light"><i />BODENDIP PRIVATE WORKSPACE</span><h1>كل فرصة تبدأ<br />بفهم <em>أعمق.</em></h1><p>مساحة آمنة لفريق BodenDip لمتابعة العملاء والعقارات، وتحويل كل استفسار إلى خطوة واضحة.</p><div className="login-brand-foot"><LockKeyhole size={16} /><span>جلسة مشفرة · وصول خاص بالفريق</span></div></div>
+        <div className="login-brand-copy"><span className="eyebrow is-light"><i />BODENDIP PRIVATE WORKSPACE</span><h1>كل فرصة تبدأ<br />بفهم <em>أعمق.</em></h1><p>{isStaticPreview ? 'مساحة تجريبية لاستعراض لوحة BodenDip. البيانات محلية في متصفحك وليست مساحة عمل مشتركة.' : 'مساحة آمنة لفريق BodenDip لمتابعة العملاء والعقارات، وتحويل كل استفسار إلى خطوة واضحة.'}</p><div className="login-brand-foot"><LockKeyhole size={16} /><span>{isStaticPreview ? 'معاينة محلية · ليست مصادقة إنتاجية' : 'جلسة مشفرة · وصول خاص بالفريق'}</span></div></div>
       </section>
       <section className="login-form-panel">
         <Link to="/" className="login-back"><ArrowRight size={17} />العودة إلى الموقع</Link>
@@ -51,14 +55,15 @@ export function CrmLogin() {
             <label className="field"><span>اسم المستخدم</span><div className="input-with-icon"><UsersRound size={18} /><input value={form.username} onChange={(e) => setForm({ ...form, username: e.target.value })} required autoComplete="username" placeholder="اسم المستخدم" dir="ltr" autoFocus /></div></label>
             <label className="field"><span>كلمة المرور</span><div className="input-with-icon"><LockKeyhole size={18} /><input type={showPassword ? 'text' : 'password'} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required autoComplete="current-password" placeholder="••••••••••••" dir="ltr" /><button type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'}>{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button></div></label>
             {status.error && <div className="form-error" role="alert">{status.error}</div>}
-            <button className="button button-navy button-full login-submit" disabled={status.loading}>{status.loading ? <LoaderCircle className="spin" size={19} /> : <LockKeyhole size={18} />}{status.loading ? 'جارٍ التحقق...' : 'تسجيل الدخول الآمن'}</button>
+            <button className="button button-navy button-full login-submit" disabled={status.loading}>{status.loading ? <LoaderCircle className="spin" size={19} /> : <LockKeyhole size={18} />}{status.loading ? 'جارٍ التحقق...' : isStaticPreview ? 'دخول لوحة المعاينة' : 'تسجيل الدخول الآمن'}</button>
           </form>
-          {import.meta.env.DEV && <div className="demo-credentials"><div><strong>بيانات دخول العرض المحلي</strong><span dir="ltr">admin&nbsp; / &nbsp;BodenDip@2026</span></div><button type="button" onClick={fillDemo}>تعبئة</button><small>غيّرها عبر متغيرات البيئة قبل النشر.</small></div>}
+          {(import.meta.env.DEV || isStaticPreview) && <div className="demo-credentials"><div><strong>{isStaticPreview ? 'بيانات دخول معاينة Pages' : 'بيانات دخول العرض المحلي'}</strong><span dir="ltr">admin&nbsp; / &nbsp;BodenDip@2026</span></div><button type="button" onClick={fillDemo}>تعبئة</button><small>{isStaticPreview ? 'للمعاينة فقط؛ لا تستخدم بيانات حقيقية.' : 'غيّرها عبر متغيرات البيئة قبل النشر.'}</small></div>}
           <p className="login-help">تواجه مشكلة في الدخول؟ تواصل مع مسؤول النظام.</p>
         </motion.div>
         <span className="login-copyright" dir="ltr">© {new Date().getFullYear()} BODENDIP PROPERTIES</span>
       </section>
     </main>
+    </>
   );
 }
 
@@ -79,7 +84,7 @@ export function CrmApp() {
   useEffect(() => {
     let active = true;
     api.me().then((data) => { if (active) setUser(data.user); }).catch(() => {
-      if (active) navigate('/crm/login', { replace: true, state: { from: window.location.pathname } });
+      if (active) navigate('/crm/login', { replace: true, state: { from: `${location.pathname}${location.search}` } });
     }).finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, [navigate]);
@@ -90,7 +95,7 @@ export function CrmApp() {
     try { await api.logout(); } finally { navigate('/crm/login', { replace: true }); }
   };
 
-  if (loading) return <div className="crm-loading"><img src="/images/logo-mark.png" alt="BodenDip" /><LoaderCircle className="spin" /><span>جارٍ تجهيز مساحة العمل...</span></div>;
+  if (loading) return <div className="crm-loading"><img src={asset('/images/logo-mark.png')} alt="BodenDip" /><LoaderCircle className="spin" /><span>جارٍ تجهيز مساحة العمل...</span></div>;
   if (!user) return <Navigate to="/crm/login" replace />;
 
   const current = crmNavigation.find((item) => location.pathname.startsWith(item.to));
@@ -106,7 +111,8 @@ export function CrmApp() {
         <div className="crm-sidebar-user"><span className="crm-avatar">BD</span><div><strong>{user.name}</strong><small dir="ltr">@{user.username}</small></div><button onClick={logout} title="تسجيل الخروج" aria-label="تسجيل الخروج"><LogOut size={18} /></button></div>
       </aside>
       <div className="crm-workspace">
-        <header className="crm-topbar"><div><button className="crm-menu-button" onClick={() => setSidebarOpen(true)} aria-label="فتح القائمة"><Menu size={21} /></button><span className="crm-breadcrumb">BodenDip CRM <ArrowRight size={13} /></span><strong>{current?.label || 'لوحة الفريق'}</strong></div><div className="crm-topbar-left"><span className="crm-date">{new Intl.DateTimeFormat('ar-AE', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())}</span><span className="crm-status-dot"><i />النظام متصل</span><span className="crm-avatar small">BD</span></div></header>
+        <StaticPreviewNotice />
+        <header className="crm-topbar"><div><button className="crm-menu-button" onClick={() => setSidebarOpen(true)} aria-label="فتح القائمة"><Menu size={21} /></button><span className="crm-breadcrumb">BodenDip CRM <ArrowRight size={13} /></span><strong>{current?.label || 'لوحة الفريق'}</strong></div><div className="crm-topbar-left"><span className="crm-date">{new Intl.DateTimeFormat('ar-AE', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())}</span><span className={`crm-status-dot ${isStaticPreview ? 'is-demo' : ''}`}><i />{isStaticPreview ? 'بيانات محلية للعرض' : 'النظام متصل'}</span><span className="crm-avatar small">BD</span></div></header>
         <main className="crm-content"><Outlet context={{ user }} /></main>
       </div>
     </div>

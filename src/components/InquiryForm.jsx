@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowLeft, CheckCircle2, LoaderCircle } from 'lucide-react';
 import { api } from '../lib/api.js';
+import { isStaticPreview } from '../lib/runtime.js';
 
 const initialForm = { name: '', phone: '', email: '', message: '', company: '' };
 
@@ -31,7 +32,7 @@ export default function InquiryForm({ property = null, source = 'website', title
     return (
       <div className="form-success" role="status">
         <span><CheckCircle2 size={34} /></span>
-        <h3>شكرًا لثقتك بـ BodenDip</h3>
+        <h3>{isStaticPreview ? 'تم حفظ الطلب في المعاينة' : 'شكرًا لثقتك بـ BodenDip'}</h3>
         <p>{status.success}</p>
         <button className="text-link" onClick={() => setStatus({ loading: false, error: '', success: '' })}>إرسال طلب آخر <ArrowLeft size={16} /></button>
       </div>
@@ -55,9 +56,9 @@ export default function InquiryForm({ property = null, source = 'website', title
       {status.error && <div className="form-error" role="alert">{status.error}</div>}
       <button className="button button-gold button-full" disabled={status.loading}>
         {status.loading ? <LoaderCircle className="spin" size={19} /> : <ArrowLeft size={19} />}
-        {status.loading ? 'جارٍ الإرسال...' : 'أرسل الطلب الآن'}
+        {status.loading ? 'جارٍ الإرسال...' : isStaticPreview ? 'حفظ الطلب في المعاينة' : 'أرسل الطلب الآن'}
       </button>
-      <p className="form-privacy">بإرسالك الطلب، توافق على أن يتواصل معك فريق BodenDip بخصوص استفسارك. لا نشارك بياناتك مع أي طرف آخر.</p>
+      <p className="form-privacy">{isStaticPreview ? 'نموذج تجريبي فقط: يُحفظ الطلب في localStorage داخل هذا المتصفح، ولا يصل إلى فريق BodenDip أو أي خادم. لا تُدخل بيانات حقيقية.' : 'بإرسالك الطلب، توافق على أن يتواصل معك فريق BodenDip بخصوص استفسارك. لا نشارك بياناتك مع أي طرف آخر.'}</p>
     </form>
   );
 }

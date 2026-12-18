@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
+import { asset } from '../lib/runtime.js';
 
 export default function Logo({ light = false, compact = true, className = '', animated = true }) {
   const reduceMotion = useReducedMotion();
   const content = compact ? (
     <>
       <motion.img
-        src="/images/logo-mark.png"
+        src={asset('/images/logo-mark.png')}
         alt=""
         className="logo-mark"
         initial={animated && !reduceMotion ? { opacity: 0, rotateY: -75, y: -14 } : false}
@@ -21,7 +22,7 @@ export default function Logo({ light = false, compact = true, className = '', an
     </>
   ) : (
     <motion.img
-      src={light ? '/images/logo-light.png' : '/images/logo.png'}
+      src={asset(light ? '/images/logo-light.png' : '/images/logo.png')}
       alt="BodenDip Properties"
       className="logo-full"
       initial={animated && !reduceMotion ? { opacity: 0, y: 16 } : false}

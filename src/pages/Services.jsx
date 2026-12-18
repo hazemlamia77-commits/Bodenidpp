@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpLeft, Building2, ChartNoAxesCombined, Check, Handshak
 import PageHero from '../components/PageHero.jsx';
 import { Reveal, SectionHeading } from '../components/Reveal.jsx';
 import { usePageTitle } from '../lib/hooks.js';
+import { asset } from '../lib/runtime.js';
 
 const services = [
   { id: 'buy', icon: KeyRound, number: '01', title: 'الشراء في دبي', subtitle: 'ابحث بتركيز. وامتلك بثقة.', description: 'نساعدك على تحويل قائمة طويلة من الاحتمالات إلى خيارات قليلة وواضحة. نفهم أسلوب حياتك وميزانيتك، ثم نرافقك في المقارنة والمعاينة والتفاصيل حتى الاستلام.', image: '/images/property-marina.jpg', points: ['تحديد الاحتياج والميزانية بدقة', 'ترشيح عقارات تناسب هدفك فعلًا', 'تنسيق المعاينات ومقارنة الخيارات', 'متابعة الإجراءات حتى استلام المفتاح'] },
@@ -26,7 +27,7 @@ export default function Services() {
         <div className="container">
           <div className="service-tabs" role="tablist" aria-label="خدمات BodenDip">{services.map((item) => <button key={item.id} role="tab" aria-selected={active === item.id} className={active === item.id ? 'is-active' : ''} onClick={() => setActive(item.id)}><item.icon size={21} /><span><small>{item.number}</small>{item.title}</span></button>)}</div>
           <div className="service-detail" role="tabpanel" key={service.id}>
-            <Reveal className="service-detail-visual"><img src={service.image} alt={service.title} /><span dir="ltr">BODENDIP / SERVICE {service.number}</span></Reveal>
+            <Reveal className="service-detail-visual"><img src={asset(service.image)} alt={service.title} /><span dir="ltr">BODENDIP / SERVICE {service.number}</span></Reveal>
             <Reveal className="service-detail-copy" delay={0.08}><span className="eyebrow"><i />{service.subtitle}</span><h2>{service.title}</h2><p>{service.description}</p><ul className="check-list">{service.points.map((point) => <li key={point}><Check size={17} />{point}</li>)}</ul><Link to={`/contact?service=${service.id}`} className="button button-navy">لنتحدث عن احتياجك <ArrowLeft size={18} /></Link></Reveal>
           </div>
         </div>
